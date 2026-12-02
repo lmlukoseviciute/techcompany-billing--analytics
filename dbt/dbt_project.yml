@@ -1,0 +1,13 @@
+name: techcompany
+version: '1.0.0'
+config-version: 2
+profile: techcompany
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
+models:
+  techcompany:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

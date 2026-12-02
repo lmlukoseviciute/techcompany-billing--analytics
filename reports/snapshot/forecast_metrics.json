@@ -1,0 +1,8 @@
+{
+  "selected_model": "trailing_mean",
+  "holdout_days": 28,
+  "holdout_mae_usd": 352.4536734693877,
+  "holdout_wape": 0.14472662221654795,
+  "forecast_30d_usd": 73059.19285714286,
+  "band_note": "Point forecast +/- empirical 90th percentile absolute holdout error; not calibrated, not a financial commitment."
+}

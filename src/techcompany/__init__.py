@@ -1,0 +1,1 @@
+"""TechCompany synthetic analytics project."""

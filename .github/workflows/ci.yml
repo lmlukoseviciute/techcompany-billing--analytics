@@ -1,0 +1,73 @@
+name: Validate analytics
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  duckdb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m techcompany.pipeline
+      - name: Verify repeatability
+        run: |
+          cp reports/runtime/run_manifest.json /tmp/first_run.json
+          python -m techcompany.pipeline
+          python -c "import json; a=json.load(open('/tmp/first_run.json')); b=json.load(open('reports/runtime/run_manifest.json')); assert a['summary']==b['summary']; assert a['row_counts']==b['row_counts']"
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duckdb-validation
+          path: |
+            dbt/target/run_results.json
+            dbt/target/sources.json
+            reports/runtime/
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: analyst
+          POSTGRES_PASSWORD: ci_synthetic_only
+          POSTGRES_DB: techcompany
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U analyst -d techcompany"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: analyst
+      PGDATABASE: techcompany
+      PGPASSWORD: ci_synthetic_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m techcompany.pipeline --target postgres
+      - name: Verify PostgreSQL repeatability
+        run: |
+          cp reports/runtime/run_manifest.json /tmp/first_run.json
+          python -m techcompany.pipeline --target postgres
+          python -c "import json; a=json.load(open('/tmp/first_run.json')); b=json.load(open('reports/runtime/run_manifest.json')); assert a['summary']==b['summary']; assert a['row_counts']==b['row_counts']"
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postgres-validation
+          path: |
+            dbt/target/run_results.json
+            dbt/target/sources.json
+            reports/runtime/run_manifest.json

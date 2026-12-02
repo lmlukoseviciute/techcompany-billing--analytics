@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "synthetic": true,
+  "target": "duckdb",
+  "seed": 42,
+  "data_as_of": "2026-11-30 23:59:59",
+  "elapsed_seconds": 14.72,
+  "row_counts": {
+    "products": 3,
+    "customers": 8000,
+    "subscriptions": 8000,
+    "invoices": 36017,
+    "payment_attempts": 43344,
+    "refunds": 1797,
+    "disputes": 504,
+    "support_tickets": 4898,
+    "experiment_assignments": 4839,
+    "calendar": 334
+  },
+  "summary": {
+    "customers": 8000,
+    "invoices": 36017,
+    "payment_attempts": 43344,
+    "tickets": 4898,
+    "captured_usd": 678816.75,
+    "net_cash_usd": 602106.51,
+    "first_attempt_success_rate": 0.8672015992448011,
+    "disputes_observed": 504,
+    "open_dispute_exposure_usd": 1059.48
+  }
+}

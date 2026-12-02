@@ -1,0 +1,24 @@
+version: 2
+sources:
+- name: raw
+  schema: raw
+  config:
+    loaded_at_field: ingested_at
+    freshness:
+      warn_after:
+        count: 24
+        period: hour
+      error_after:
+        count: 48
+        period: hour
+  tables:
+  - name: products
+  - name: customers
+  - name: subscriptions
+  - name: invoices
+  - name: payment_attempts
+  - name: refunds
+  - name: disputes
+  - name: support_tickets
+  - name: experiment_assignments
+  - name: calendar

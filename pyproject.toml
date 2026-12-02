@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "techcompany-billing-analytics"
+version = "0.1.0"
+description = "Synthetic subscription billing, risk and support analytics portfolio"
+requires-python = ">=3.12,<3.14"
+dependencies = ["dbt-core==1.12.8", "dbt-duckdb==1.9.6", "dbt-postgres==1.9.1", "duckdb==1.5.6", "pandas==2.3.3", "numpy==2.5.5", "scipy==1.18.1", "statsmodels==0.14.6", "streamlit==1.68.0", "plotly==6.9.0", "psycopg[binary]==3.3.9"]
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+[project.scripts]
+techcompany = "techcompany.pipeline:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

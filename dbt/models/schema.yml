@@ -1,0 +1,166 @@
+version: 2
+models:
+- name: stg_products
+  description: Latest ingestion of each product_id; exact replay duplicates removed.
+  columns:
+  - name: product_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_customers
+  description: Latest ingestion of each customer_id; exact replay duplicates removed.
+  columns:
+  - name: customer_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_subscriptions
+  description: Latest ingestion of each subscription_id; exact replay duplicates removed.
+  columns:
+  - name: subscription_id
+    data_tests:
+    - unique
+    - not_null
+  - name: customer_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_customers')
+          field: customer_id
+  - name: product_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_products')
+          field: product_id
+- name: stg_invoices
+  description: Latest ingestion of each invoice_id; exact replay duplicates removed.
+  columns:
+  - name: invoice_id
+    data_tests:
+    - unique
+    - not_null
+  - name: subscription_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_subscriptions')
+          field: subscription_id
+- name: stg_payment_attempts
+  description: Latest ingestion of each attempt_id; exact replay duplicates removed.
+  columns:
+  - name: attempt_id
+    data_tests:
+    - unique
+    - not_null
+  - name: invoice_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_invoices')
+          field: invoice_id
+- name: stg_refunds
+  description: Latest ingestion of each refund_id; exact replay duplicates removed.
+  columns:
+  - name: refund_id
+    data_tests:
+    - unique
+    - not_null
+  - name: invoice_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_invoices')
+          field: invoice_id
+- name: stg_disputes
+  description: Latest ingestion of each dispute_id; exact replay duplicates removed.
+  columns:
+  - name: dispute_id
+    data_tests:
+    - unique
+    - not_null
+  - name: invoice_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_invoices')
+          field: invoice_id
+- name: stg_support_tickets
+  description: Latest ingestion of each ticket_id; exact replay duplicates removed.
+  columns:
+  - name: ticket_id
+    data_tests:
+    - unique
+    - not_null
+  - name: customer_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_customers')
+          field: customer_id
+  - name: invoice_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_invoices')
+          field: invoice_id
+- name: stg_experiment_assignments
+  description: Latest ingestion of each assignment_id; exact replay duplicates removed.
+  columns:
+  - name: assignment_id
+    data_tests:
+    - unique
+    - not_null
+  - name: customer_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_customers')
+          field: customer_id
+  - name: invoice_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_invoices')
+          field: invoice_id
+- name: stg_calendar
+  description: Latest ingestion of each calendar_date; exact replay duplicates removed.
+  columns:
+  - name: calendar_date
+    data_tests:
+    - unique
+    - not_null
+- name: fct_invoices
+  columns:
+  - name: invoice_id
+    data_tests:
+    - unique
+    - not_null
+- name: fct_support
+  columns:
+  - name: ticket_id
+    data_tests:
+    - unique
+    - not_null
+- name: fct_experiment_outcomes
+  columns:
+  - name: assignment_id
+    data_tests:
+    - unique
+    - not_null
+- name: mart_daily_cash
+  columns:
+  - name: cash_date
+    data_tests:
+    - unique
+    - not_null

@@ -1,0 +1,17 @@
+techcompany:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('TECHCOMPANY_DUCKDB_PATH', '../data/techcompany.duckdb') }}"
+      schema: analytics
+      threads: 2
+    postgres:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      user: "{{ env_var('PGUSER', 'analyst') }}"
+      password: "{{ env_var('PGPASSWORD', 'unused') }}"
+      dbname: "{{ env_var('PGDATABASE', 'techcompany') }}"
+      schema: analytics
+      threads: 2
